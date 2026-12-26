@@ -1,6 +1,15 @@
+
 # QA-API-Testing-Python
 
-Python API Automation Framework using Pytest, Requests, Docker, Allure Reporting and GitHub Actions CI/CD.
+Python API Automation Framework using Requests and Pytest, with planned Docker, Allure Reporting and GitHub Actions CI/CD integration.
+
+## Implemented Technologies
+
+- Python 3.15.1
+- Requests
+- Pytest
+- RESTful Booker API
+- Git and GitHub
 
 ## Current Implementation
 
@@ -24,25 +33,41 @@ Python API Automation Framework using Pytest, Requests, Docker, Allure Reporting
 - Implemented centralized HTTP request handling.
 - Integrated `requests.Session()` for connection reuse.
 - Implemented reusable GET, POST, PUT, PATCH and DELETE methods.
-- Implemented API authentication using token-based authentication.
-- Validated complete booking CRUD operations against RESTful Booker.
-- Verified resource deletion using a subsequent GET request.
+- Implemented token-based API authentication.
+- Validated complete booking CRUD operations.
 - Implemented session cleanup using `try/finally`.
 
-### Current Pytest Test Coverage
+### Phase 4: Pytest API Automation Integration
+- Integrated the reusable API client with Pytest.
+- Created reusable `api_client` and `auth_headers` fixtures.
+- Implemented GET tests for booking lists and individual bookings.
+- Added negative testing for invalid booking IDs.
+- Implemented POST tests for booking creation.
+- Implemented PUT tests for complete booking updates.
+- Implemented PATCH tests for partial booking updates.
+- Implemented DELETE tests with deletion verification.
+- Added test-data cleanup to POST, PUT and PATCH workflows.
+- Validated fixture-based session cleanup.
+
+## Current Pytest Test Coverage
 
 | Test Scenario | Test Cases |
 |---|---:|
 | Retrieve booking list | 1 |
 | Booking response validation | 1 |
 | Retrieve booking by ID | 3 |
-| **Total** | **5** |
+| Invalid booking ID | 1 |
+| Create booking (POST) | 1 |
+| Delete booking (DELETE) | 1 |
+| Update booking (PUT) | 1 |
+| Partially update booking (PATCH) | 1 |
+| **Total** | **10** |
 
-### API Client Integration Coverage
+## API Client Integration Coverage
 
 | Operation | Validation |
 |---|---|
-| GET | Retrieve booking list |
+| GET | Retrieve booking list and details |
 | POST | Create booking |
 | AUTH | Generate authentication token |
 | PUT | Fully update booking |
@@ -50,7 +75,7 @@ Python API Automation Framework using Pytest, Requests, Docker, Allure Reporting
 | DELETE | Delete booking |
 | GET after DELETE | Verify deletion |
 
-### Project Structure
+## Project Structure
 
 ```text
 QA-API-Testing-Python/
@@ -73,12 +98,16 @@ QA-API-Testing-Python/
 │       └── __init__.py
 ├── test_data/
 ├── tests/
-│   └── test_booking.py
+│   ├── conftest.py
+│   ├── test_booking.py
+│   ├── test_booking_create.py
+│   ├── test_booking_delete.py
+│   └── test_booking_update.py
 ├── .gitignore
 └── README.md
 ```
 
-### Execution
+## Execution
 
 Activate the virtual environment:
 
@@ -92,26 +121,27 @@ Install dependencies:
 python -m pip install requests pytest
 ```
 
-Execute Pytest tests:
+Execute the complete Pytest suite:
 
 ```bash
 python -m pytest -v
 ```
 
-Execute the API client integration workflow:
+Execute the standalone API client workflow:
 
 ```bash
 python -m scripts.test_api_client
 ```
 
-### Latest Verified Results
+## Latest Verified Results
 
-**Pytest suite**
-- Total tests: 5
-- Passed: 5
+### Pytest Suite
+- Total tests: 10
+- Passed: 10
 - Failed: 0
+- Execution time: 11.82 seconds
 
-**API client integration**
+### API Client Integration
 - GET: Passed
 - POST: Passed
 - Authentication: Passed
@@ -122,3 +152,15 @@ python -m scripts.test_api_client
 - Session cleanup: Passed
 
 *Note: Pytest and standalone integration results are separate execution workflows.*
+
+## Planned Enhancements
+
+- JSON and CSV test data
+- YAML-based configuration
+- JSON Schema and Pydantic validation
+- Python logging
+- Allure reporting
+- Docker and Docker Compose
+- GitHub Actions CI/CD
+- Ruff, pytest-xdist and pytest-cov
+- Email notifications
