@@ -1,0 +1,24 @@
+[
+    {
+        "firstname": "John",
+        "lastname": "Smith",
+        "totalprice": 200,
+        "depositpaid": true,
+        "bookingdates": {
+            "checkin": "2027-01-10",
+            "checkout": "2027-01-12"
+        },
+        "additionalneeds": "Breakfast"
+    },
+    {
+        "firstname": "David",
+        "lastname": "Brown",
+        "totalprice": 350,
+        "depositpaid": false,
+        "bookingdates": {
+            "checkin": "2027-01-15",
+            "checkout": "2027-01-18"
+        },
+        "additionalneeds": "Lunch"
+    }
+]
