@@ -1,6 +1,11 @@
 
 import pytest
 
+from src.validators.booking_validator import (
+    validate_booking_list,
+    validate_booking_details
+)
+
 
 def test_get_booking_list(api_client):
 
@@ -9,17 +14,20 @@ def test_get_booking_list(api_client):
     assert response.status_code == 200
     assert "application/json" in response.headers["Content-Type"]
 
+    booking_data = response.json()
+
+    validate_booking_list(booking_data)
+
 
 def test_booking_response_validations(api_client):
 
     response = api_client.get("/booking", timeout=15)
 
+    assert response.status_code == 200
+
     booking_data = response.json()
 
-    assert isinstance(booking_data, list)
-    assert len(booking_data) > 0
-    assert "bookingid" in booking_data[0]
-    assert isinstance(booking_data[0]["bookingid"], int)
+    validate_booking_list(booking_data)
 
 
 @pytest.mark.parametrize("booking_id", [1, 2, 3])
@@ -35,10 +43,7 @@ def test_get_booking_by_id(api_client, booking_id):
 
     booking_data = response.json()
 
-    assert isinstance(booking_data, dict)
-    assert "firstname" in booking_data
-    assert "lastname" in booking_data
-    assert "totalprice" in booking_data
+    validate_booking_details(booking_data)
 
 
 def test_get_booking_invalid_id(api_client):

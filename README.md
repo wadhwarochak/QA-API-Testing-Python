@@ -1,276 +1,145 @@
+# QA API Testing with Python
 
-# QA-API-Testing-Python
+A practical API testing POC using Python, Requests, and Pytest. This project demonstrates API testing fundamentals, reusable API methods, CRUD operations, authentication, data-driven testing, and response validation using the RESTful Booker API.
 
-A Python-based API Testing POC demonstrating REST API testing, CRUD operations, reusable API clients, Pytest automation and data-driven testing using JSON.
+## Tech Stack
 
-## Project Overview
+- Python 3.15.1
+- Requests
+- Pytest
+- JSON
+- RESTful Booker API
 
-This project demonstrates practical API testing using Python and the RESTful Booker API.
+## Project Progress
 
-The objective is to build a lightweight API testing solution using Python Requests and Pytest, covering API execution, response validation, authentication, CRUD operations and data-driven automation.
-
-## Technology Stack
-
-| Technology | Purpose |
+| Milestone | Implementation |
 |---|---|
-| Python 3.15.1 | Programming language |
-| Requests | HTTP API execution |
-| Pytest | Test automation |
-| JSON | External test data |
-| Git | Version control |
-| GitHub | Source code repository |
-| RESTful Booker | Sample REST API |
-
-## Current Implementation
-
-### Phase 1: Python and Requests Fundamentals
-
-- Configured an isolated Python virtual environment.
-- Installed and integrated the Requests library.
-- Executed GET requests against the RESTful Booker API.
-- Explored HTTP status codes, headers, response bodies and response time.
-- Parsed JSON responses into Python objects.
-- Practised basic API request and response handling.
-
-### Phase 2: Pytest Fundamentals
-
-- Implemented automated API tests using Pytest.
-- Practised assertions and failure analysis.
-- Implemented reusable fixtures.
-- Explored fixture execution and lifecycle.
-- Practised parametrized testing with multiple booking IDs.
-- Implemented setup and teardown using fixture `yield`.
-
-### Phase 3: Reusable API Client and CRUD Operations
-
-- Designed a reusable API client using Python classes.
-- Implemented centralized HTTP request handling.
-- Integrated `requests.Session()` for connection reuse.
-- Implemented reusable GET, POST, PUT, PATCH and DELETE methods.
-- Implemented token-based API authentication.
-- Validated complete booking CRUD operations against RESTful Booker.
-- Verified resource deletion using a subsequent GET request.
-- Implemented session cleanup using `try/finally`.
-
-### Phase 4: Pytest API Automation Integration
-
-- Integrated the reusable API client with Pytest.
-- Created a reusable `api_client` fixture.
-- Implemented an `auth_headers` fixture for token-based authentication.
-- Implemented GET tests for booking lists and individual bookings.
-- Added negative testing for invalid booking IDs.
-- Implemented POST tests for booking creation.
-- Implemented PUT tests for complete booking updates.
-- Implemented PATCH tests for partial booking updates.
-- Implemented DELETE tests with deletion verification.
-- Added test-data cleanup to POST, PUT and PATCH workflows.
-- Validated fixture-based session cleanup.
-
-### Phase 5: Data-Driven API Testing
-
-- Created external JSON test data for booking scenarios.
-- Implemented a reusable JSON reader using Python's built-in `json` module.
-- Integrated external JSON data with Pytest.
-- Implemented parameterized booking creation tests using `pytest.mark.parametrize`.
-- Validated booking responses against input test data.
-- Implemented automatic cleanup of test bookings.
-
-## Current Pytest Test Coverage
-
-| Test Scenario | Test Cases |
-|---|---:|
-| Retrieve booking list | 1 |
-| Booking response validation | 1 |
-| Retrieve booking by ID | 3 |
-| Invalid booking ID | 1 |
-| Create booking (POST) | 1 |
-| Data-driven booking creation (JSON) | 2 |
-| Delete booking (DELETE) | 1 |
-| Update booking (PUT) | 1 |
-| Partially update booking (PATCH) | 1 |
-| **Total** | **12** |
-
-## API Operations Coverage
-
-| Operation | Validation |
-|---|---|
-| GET | Retrieve booking list and booking details |
-| POST | Create booking |
-| AUTH | Generate authentication token |
-| PUT | Fully update booking |
-| PATCH | Partially update booking |
-| DELETE | Delete booking |
-| GET after DELETE | Verify deletion |
+| 10% | Python Requests fundamentals |
+| 20% | Pytest fundamentals |
+| 30% | Reusable API client and CRUD methods |
+| 40% | Pytest CRUD automation |
+| 50% | JSON-driven data testing |
+| 60% | Reusable API response validation |
 
 ## Project Structure
 
 ```text
 QA-API-Testing-Python/
 │
-├── config/
-│
-├── logs/
-│
-├── reports/
-│
-├── schemas/
-│
-├── scripts/
-│   ├── __init__.py
-│   ├── first_api_request.py
-│   └── test_api_client.py
-│
 ├── src/
-│   ├── __init__.py
-│   │
 │   ├── clients/
-│   │   ├── __init__.py
 │   │   └── api_client.py
-│   │
 │   ├── utilities/
-│   │   ├── __init__.py
 │   │   └── json_reader.py
-│   │
 │   └── validators/
-│       └── __init__.py
-│
-├── test_data/
-│   └── booking_data.json
+│       └── booking_validator.py
 │
 ├── tests/
 │   ├── conftest.py
 │   ├── test_booking.py
 │   ├── test_booking_create.py
-│   ├── test_booking_data_driven.py
 │   ├── test_booking_delete.py
-│   └── test_booking_update.py
+│   ├── test_booking_update.py
+│   ├── test_booking_data_driven.py
+│   └── test_booking_validator.py
+│
+├── test_data/
+│   └── booking_data.json
 │
 ├── .gitignore
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
-## Environment Setup
+## Implemented Features
 
-### 1. Clone the Repository
+### 1. API Client
+- Reusable API client using Python Requests.
+- Supports GET, POST, PUT, PATCH, and DELETE.
+- Uses a reusable Requests session.
+
+### 2. Pytest Automation
+- Automated API test cases using Pytest.
+- Fixtures for API client setup and authentication.
+- Parameterized tests for booking IDs.
+
+### 3. CRUD Testing
+- Create booking.
+- Retrieve booking.
+- Update booking using PUT and PATCH.
+- Delete booking.
+- Verify deleted booking responses.
+
+### 4. Authentication
+- Token-based authentication.
+- Reusable authentication fixture.
+- Authenticated booking operations.
+
+### 5. Data-Driven Testing
+- External JSON test data.
+- Parameterized booking creation tests.
+- Multiple booking records tested using the same test function.
+
+### 6. API Response Validation
+- Reusable booking list validation.
+- Reusable booking details validation.
+- Required field validation.
+- Data type validation.
+- Negative tests for invalid response structures, missing fields, and incorrect data types.
+
+## Setup
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/wadhwarochak/QA-API-Testing-Python.git
-
 cd QA-API-Testing-Python
 ```
 
-### 2. Create a Virtual Environment
+Create a virtual environment:
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate Virtual Environment
-
-For Windows Git Bash:
+Activate it in Git Bash:
 
 ```bash
 source venv/Scripts/activate
 ```
 
-### 4. Install Dependencies
+Install dependencies:
 
 ```bash
-python -m pip install requests pytest
+pip install -r requirements.txt
 ```
 
-## Test Execution
+## Run Tests
 
-### Execute Complete Pytest Suite
+Run the complete test suite:
 
 ```bash
 python -m pytest -v
 ```
 
-### Execute Individual Test Modules
+Run a specific test file:
 
 ```bash
 python -m pytest tests/test_booking.py -v
-
-python -m pytest tests/test_booking_create.py -v
-
-python -m pytest tests/test_booking_data_driven.py -v
-
-python -m pytest tests/test_booking_update.py -v
-
-python -m pytest tests/test_booking_delete.py -v
 ```
 
-### Execute Standalone API Client Workflow
+## Latest Test Results
 
-```bash
-python -m scripts.test_api_client
-```
+**Total tests: 15**
 
-## Data-Driven Testing
+**Passed: 15**
 
-External booking test data is maintained in:
+**Failed: 0**
 
-```text
-test_data/booking_data.json
-```
+## Project Scope
 
-The JSON reader is implemented in:
-
-```text
-src/utilities/json_reader.py
-```
-
-Pytest uses `pytest.mark.parametrize` to execute booking creation tests using multiple JSON records.
-
-This approach separates test data from test logic and allows additional test scenarios to be introduced without duplicating test functions.
-
-## Latest Verified Test Results
-
-**Pytest Execution**
-
-| Metric | Result |
-|---|---:|
-| Total tests | 12 |
-| Passed | 12 |
-| Failed | 0 |
-| Execution time | 15.45 seconds |
-
-**Data-Driven Testing**
-
-| Metric | Result |
-|---|---:|
-| JSON records | 2 |
-| Parameterized test cases | 2 |
-| Passed | 2 |
-| Failed | 0 |
-
-*Results reflect the latest verified test execution.*
-
-## Planned Enhancements
-
-The following features are outside the current implementation and may be considered in future development:
-
-- Additional JSON test scenarios.
-- Response schema validation.
-- Basic Python logging.
-- Improved test configuration.
-- Additional negative and boundary test cases.
-- Basic test execution reporting.
-
-## Project Status
-
-**Current milestone: 50%**
-
-Completed:
-- Python Requests fundamentals.
-- Pytest fundamentals.
-- Reusable API client.
-- CRUD API automation.
-- JSON-based data-driven testing.
-
-This project is intentionally maintained as a lightweight Python API Testing POC.
+This is a hands-on API testing proof of concept focused on practical Python and Pytest skills. The goal is to demonstrate core API automation concepts through a simple, maintainable project.
 
 ## Repository
 
-GitHub: https://github.com/wadhwarochak/QA-API-Testing-Python
+[GitHub – QA-API-Testing-Python](https://github.com/wadhwarochak/QA-API-Testing-Python)
